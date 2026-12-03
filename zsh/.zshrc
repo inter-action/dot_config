@@ -148,17 +148,17 @@ toggle_theme() {
     local sharship_current="$HOME/.config/starship.toml"
     case "$mode" in
         dark)
-            ln -sf "$theme_dir/nightfox.toml" "$current_theme"
+            ln -sf "$theme_dir/carbonfox.toml" "$current_theme"
             touch ~/.config/alacritty/alacritty.toml
-            # ln -sf "$sharship_dir/nightfox.toml" "$sharship_current"
+            # ln -sf "$sharship_dir/carbonfox.toml" "$sharship_current"
             # nvim & tmux
-            export NVIM_THEME=nightfox
+            export NVIM_THEME=carbonfox
             # send keys to force theme change via tmux send-keys
             tmux list-panes -a -F '#{pane_id} #{pane_current_command}' | \
                 grep 'nvim' | cut -d' ' -f1 | \
-                xargs -I % tmux send-keys -t % Escape ":colorscheme nightfox" Enter
-            tmux set-environment -g NVIM_THEME "nightfox"
-            tmux source "$HOME/.config/tmux/themes/nightfox.tmux"
+                xargs -I % tmux send-keys -t % Escape ":colorscheme carbonfox" Enter
+            tmux set-environment -g NVIM_THEME "carbonfox"
+            tmux source "$HOME/.config/tmux/themes/carbonfox.tmux"
 
             git config --global delta.dark true
             git config --global delta.light false
