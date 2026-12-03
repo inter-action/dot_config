@@ -14,6 +14,34 @@ local slicent_opts = { silent = true }
 local kset = vim.keymap.set
 local M = {}
 
+-- starts: archived
+
+
+-- use Alt-<hijk> to navigate
+-- kset('n', 's-', '<C-w>s', { desc = 'Split window horizontally' })
+-- kset('n', 's\\', '<C-w>v', { desc = 'Split window vertically' })
+-- kset('n', 'sc', '<C-w>c', { desc = 'Close window' })
+-- kset('n', 'ss', '<C-w>w', { desc = 'Switch window' })
+-- kset('n', 'sh', '<C-w>h', { desc = 'Move to left window' })
+-- kset('n', 'sl', '<C-w>l', { desc = 'Move to right window' })
+-- kset('n', 'sj', '<C-w>j', { desc = 'Move to bottom window' })
+-- kset('n', 'sk', '<C-w>k', { desc = 'Move to top window' })
+
+-- ctrl + Left Button to open link
+-- kset('n', '<C-LeftMouse>', M.open_url_under_cursor, { silent = true, desc = 'Open URL under mouse with Command+Click' })
+
+-- double click to toggle fold
+-- kset({ 'n', 'v' }, '<2-LeftMouse>', function()
+--     -- Toggle fold if the line is part of a foldable block
+--     if vim.fn.foldlevel('.') > 0 then
+--         vim.cmd('normal! za')
+--     end
+-- end, { desc = 'Toggle fold on double click without selection', silent = true })
+
+-- ends: archived
+
+
+
 -- starts: functions
 function M.unified_close()
     -- close window/buffer
@@ -238,16 +266,6 @@ kset('n', '<A-l>', function()
     M.navigate_or_tmux('l')
 end, { silent = true })
 
--- use Alt-<hijk> to navigate
--- kset('n', 's-', '<C-w>s', { desc = 'Split window horizontally' })
--- kset('n', 's\\', '<C-w>v', { desc = 'Split window vertically' })
--- kset('n', 'sc', '<C-w>c', { desc = 'Close window' })
--- kset('n', 'ss', '<C-w>w', { desc = 'Switch window' })
--- kset('n', 'sh', '<C-w>h', { desc = 'Move to left window' })
--- kset('n', 'sl', '<C-w>l', { desc = 'Move to right window' })
--- kset('n', 'sj', '<C-w>j', { desc = 'Move to bottom window' })
--- kset('n', 'sk', '<C-w>k', { desc = 'Move to top window' })
-
 -- Clipboard yank mapping
 kset('v', '<leader>y', '"+y', { silent = true, desc = 'Yank to system clipboard' })
 
@@ -284,19 +302,9 @@ kset({ 'n', 'v' }, 'k', function()
     return vim.v.count == 0 and 'gk' or 'k'
 end, { expr = true, silent = true, desc = 'Move up visually' })
 
--- ctrl + Left Button to open link
-kset('n', '<C-LeftMouse>', M.open_url_under_cursor, { silent = true, desc = 'Open URL under mouse with Command+Click' })
-
--- double click to toggle fold
-kset({ 'n', 'v' }, '<2-LeftMouse>', function()
-    -- Toggle fold if the line is part of a foldable block
-    if vim.fn.foldlevel('.') > 0 then
-        vim.cmd('normal! za')
-    end
-end, { desc = 'Toggle fold on double click without selection', silent = true })
-
 -- reload lua config
 kset('n', '<leader>R', M.reload_current_file, { desc = 'reload current lua file', silent = true })
+
 
 -- Return true for tests/require checks
 return M

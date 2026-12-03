@@ -85,7 +85,7 @@ local servers = {
         },
     },
     -- gopls = {},
-    pyright = {},
+    ty = {},
     rust_analyzer = {},
     ts_ls = {},
     -- cssls = {},
